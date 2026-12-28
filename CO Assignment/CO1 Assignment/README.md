@@ -3,6 +3,9 @@
 **Assignment Title:** Design, Analyse and Validate a Cloud-Based Solution for Migrating a Legacy University Management System  
 **Student Name:** D Raghul  
 **Register Number:** 192511115  
+**Department:** CSE  
+**Academic Year:** Year 2  
+**Faculty Name:** Chenni Kumaran J  
 **Institution:** Saveetha Institute of Medical and Technical Sciences  
 **Submission Date:** 28 December 2026  
 **GitHub Repository:** https://github.com/raghuldpr/CSA1504-Cloud-Computing-and-Big-Data-Analytics  
