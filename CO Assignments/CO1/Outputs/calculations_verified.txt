@@ -1,0 +1,40 @@
+=== TASK 4: Server Virtualization Consolidation ===
+Total average load: 12 * 15% = 1.80 server-equivalents
+Hosts needed (avg only @ 70%): 1.80 / 0.70 = 2.57 -> 3 hosts
+With N+1 high-availability redundancy: 4 hosts
+Peak-load check (12 servers @ 95% peak): 11.40 server-equivalents -> @80% safe cap needs 15 hosts!
+Savings vs legacy 12 servers (avg HA): 66.7% fewer physical hosts
+
+=== TASK 10: Illustrative 3-Year Cost Comparison (INR, 1 Lakh = 100,000) ===
+
+On-Premise (12 Servers): Total 3-Yr = INR 10,680,000 (INR 106.80 Lakhs)
+  - Year 0/1 Server CapEx (12 physical servers @ INR 2.5L): INR 3,000,000
+  - Storage, SAN/UPS, Rack & Network CapEx: INR 1,200,000
+  - Annual Power, Cooling & Space (INR 6.0L/yr x 3): INR 1,800,000
+  - Hardware Maintenance / AMC (INR 3.6L/yr x 3): INR 1,080,000
+  - Admin Staff Allocated (1.5 FTE @ INR 8.0L/yr x 3): INR 3,600,000
+
+IaaS Cloud: Total 3-Yr = INR 8,540,000 (INR 85.40 Lakhs)
+  - Compute VMs (4-host HA + burst autoscale, avg INR 1.35L/mo x 36): INR 4,860,000
+  - Managed Storage, Backup & Egress (INR 0.35L/mo x 36): INR 1,260,000
+  - Initial Migration & Setup (one-time): INR 500,000
+  - Admin Staff Allocated (0.8 FTE @ INR 8.0L/yr x 3): INR 1,920,000
+
+Hybrid PaaS + SaaS (Recommended): Total 3-Yr = INR 7,010,000 (INR 70.10 Lakhs)
+  - SaaS Email/Collab (edu base tier + paid archive/sec, INR 0.30L/mo x 36): INR 1,080,000
+  - PaaS App/Exam Containers + Autoscaling (INR 0.70L/mo x 36): INR 2,520,000
+  - DBaaS (Managed PostgreSQL HA + Backup, INR 0.50L/mo x 36): INR 1,800,000
+  - Initial Migration, API Refactoring & Training (one-time): INR 650,000
+  - Admin Staff Allocated (0.4 FTE @ INR 8.0L/yr x 3): INR 960,000
+
+3-Yr Savings (PaaS+SaaS vs On-Prem): INR 3,670,000 (34.4%)
+3-Yr Savings (PaaS+SaaS vs IaaS):    INR 1,530,000 (17.9%)
+
+=== TASK 11: Availability & 10x Load Calculations ===
+  SLA 99.00% -> max downtime 87.60 hrs/yr (5256.0 min/yr)
+  SLA 99.50% -> max downtime 43.80 hrs/yr (2628.0 min/yr)
+  SLA 99.90% -> max downtime 8.76 hrs/yr (525.6 min/yr)
+  SLA 99.95% -> max downtime 4.38 hrs/yr (262.8 min/yr)
+  SLA 99.99% -> max downtime 0.88 hrs/yr (52.6 min/yr)
+Original 12 servers peak (1x): 12 * 95% = 11.4 server-equivalents
+Day-4 10x peak load:           114.0 server-equivalents -> @75% target = 152 vCPU/node equivalents (autoscale burst, not static!)
